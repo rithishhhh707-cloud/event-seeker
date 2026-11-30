@@ -1,4 +1,4 @@
-# Pulse — College Event Registration System
+# Event seeker — College Event Registration System
 
 [![CI Pipeline](https://github.com/rithishhhh707-cloud/event-seeker/actions/workflows/ci.yml/badge.svg)](https://github.com/rithishhhh707-cloud/event-seeker/actions/workflows/ci.yml)
 
