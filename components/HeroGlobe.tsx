@@ -356,7 +356,7 @@ export function HeroGlobe() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="absolute right-0 top-0 w-full md:w-[700px] lg:w-[850px] h-[520px] pointer-events-none z-0 overflow-hidden flex items-center justify-center opacity-90"
+      className="absolute right-0 top-0 w-full md:w-[650px] lg:w-[750px] h-full min-h-[480px] pointer-events-none z-0 overflow-hidden flex items-center justify-center"
     />
   );
 }

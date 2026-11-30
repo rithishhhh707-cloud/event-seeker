@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Search, Sparkles, Calendar } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -133,39 +132,8 @@ export function HomeEventsExplorer({ initialEvents }: HomeEventsExplorerProps) {
             </div>
           </div>
 
-          {/* 3 floating tilted photos */}
-          <div className="hidden lg:block relative w-[420px] h-[360px] shrink-0">
-            <div className="absolute top-2 left-4 w-60 h-40 rounded-2xl overflow-hidden shadow-[0_14px_36px_rgba(20,17,43,0.14)] ring-4 ring-white -rotate-3 transition-transform duration-300 hover:rotate-0 hover:z-30">
-              <Image
-                src="/fallbacks/hackathon.jpg"
-                alt="Hackathon"
-                fill
-                sizes="240px"
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div className="absolute top-20 right-0 w-60 h-40 rounded-2xl overflow-hidden shadow-[0_14px_36px_rgba(20,17,43,0.14)] ring-4 ring-white rotate-4 z-10 transition-transform duration-300 hover:rotate-0 hover:z-30">
-              <Image
-                src="/fallbacks/workshop.jpg"
-                alt="Workshop"
-                fill
-                sizes="240px"
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div className="absolute bottom-2 left-14 w-64 h-44 rounded-2xl overflow-hidden shadow-[0_18px_40px_rgba(20,17,43,0.18)] ring-4 ring-white -rotate-4 z-20 transition-transform duration-300 hover:rotate-0 hover:z-30">
-              <Image
-                src="/fallbacks/cultural.jpg"
-                alt="Cultural"
-                fill
-                sizes="256px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          </div>
+          {/* Right Hero Space - Dedicated for 3D Interactive Orb Animation */}
+          <div className="hidden lg:block w-[420px] h-[380px] shrink-0 pointer-events-none" />
         </div>
 
         {/* 80px subtle bottom fade into page background */}
