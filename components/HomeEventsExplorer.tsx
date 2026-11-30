@@ -69,7 +69,7 @@ export function HomeEventsExplorer({ initialEvents }: HomeEventsExplorerProps) {
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span>Fall Academic Quarter 2026–2027</span>
               <span className="text-gray-300">•</span>
-              <span className="text-primary font-semibold">Pulse Campus</span>
+              <span className="text-primary font-semibold">Event Seeker Campus</span>
             </div>
 
             <h1 className="text-[44px] sm:text-[54px] font-bold tracking-tight text-ink leading-[1.15]">

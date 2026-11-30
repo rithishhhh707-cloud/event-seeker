@@ -12,7 +12,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Pulse — College Event Registration",
+  title: "Event Seeker — College Event Registration",
   description: "Discover and register for hackathons, workshops, symposia, and cultural events on campus.",
 };
 

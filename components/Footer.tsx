@@ -10,9 +10,9 @@ export function Footer() {
           <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary">
             <Sparkles className="w-3.5 h-3.5" />
           </div>
-          <span className="font-bold text-[16px] text-ink">Pulse</span>
+          <span className="font-bold text-[16px] text-ink">Event Seeker</span>
           <span className="text-[13px] text-ink-secondary ml-2">
-            © {new Date().getFullYear()} Pulse Inc. Academic life simplified.
+            © {new Date().getFullYear()} Event Seeker Inc. Academic life simplified.
           </span>
         </div>
 

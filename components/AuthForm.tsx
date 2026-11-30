@@ -106,7 +106,7 @@ export function AuthForm({ initialMode = "login" }: AuthFormProps) {
             <div className="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-white shadow-sm">
               <Sparkles className="w-5 h-5" />
             </div>
-            <span className="text-[24px] font-bold tracking-tight">Pulse</span>
+            <span className="text-[24px] font-bold tracking-tight">Event Seeker</span>
           </div>
           <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-semibold tracking-wider uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -117,7 +117,7 @@ export function AuthForm({ initialMode = "login" }: AuthFormProps) {
         {/* Floating ticket artifact preview */}
         <div className="relative z-10 my-8">
           <h1 className="text-[32px] font-bold leading-tight mb-2">
-            All campus life in one single pulse.
+            All campus life in one single place.
           </h1>
           <p className="text-white/80 text-[15px] mb-6">
             Connect with hackers, designers, researchers, and creators across campus.
@@ -212,7 +212,7 @@ export function AuthForm({ initialMode = "login" }: AuthFormProps) {
             <p className="text-[14px] text-ink-secondary mt-1">
               {mode === "login"
                 ? "Please enter your university credentials to sign in."
-                : "Join Pulse with your university email."}
+                : "Join Event Seeker with your university email."}
             </p>
           </div>
 
@@ -294,7 +294,7 @@ export function AuthForm({ initialMode = "login" }: AuthFormProps) {
               className="w-full h-[46px] mt-6"
               isLoading={loading}
             >
-              <span>{mode === "login" ? "Sign in to Pulse" : "Create Account"}</span>
+              <span>{mode === "login" ? "Sign in to Event Seeker" : "Create Account"}</span>
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </form>

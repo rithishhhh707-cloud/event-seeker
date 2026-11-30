@@ -25,7 +25,7 @@ export function AdminSidebar() {
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-[18px] text-ink tracking-tight leading-none">
-              Pulse
+              Event Seeker
             </span>
             <span className="text-[11px] font-semibold text-primary uppercase tracking-wider mt-1">
               Admin Portal

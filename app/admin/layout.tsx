@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 
 export const metadata = {
-  title: "Admin Dashboard — Pulse",
+  title: "Admin Dashboard — Event Seeker",
 };
 
 export default async function AdminLayout({

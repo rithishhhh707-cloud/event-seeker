@@ -22,11 +22,11 @@ export function generateIcsFile(event: CalendarEventData): void {
   const icsContent = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Pulse Campus//Events//EN",
+    "PRODID:-//Event Seeker Campus//Events//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:pulse-${Date.now()}@campus.pulse.edu`,
+    `UID:eventseeker-${Date.now()}@campus.eventseeker.edu`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:.]/g, "").slice(0, 15)}Z`,
     `DTSTART;VALUE=DATE:${dateFormatted}`,
     `DTEND;VALUE=DATE:${dateFormatted}`,

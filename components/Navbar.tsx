@@ -90,7 +90,7 @@ export function Navbar() {
               <Sparkles className="w-4 h-4" />
             </div>
             <span className="font-bold text-[22px] tracking-tight text-ink">
-              Pulse
+              Event Seeker
             </span>
           </NextLink>
 

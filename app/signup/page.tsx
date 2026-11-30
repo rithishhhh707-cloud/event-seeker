@@ -2,7 +2,7 @@ import React, { Suspense } from "react";
 import { AuthForm } from "@/components/AuthForm";
 
 export const metadata = {
-  title: "Sign up — Pulse",
+  title: "Sign up — Event Seeker",
 };
 
 export default function SignupPage() {
