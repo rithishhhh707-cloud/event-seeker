@@ -2,7 +2,9 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { Check, Calendar, ArrowRight, Home, Sparkles } from "lucide-react";
+import { Calendar, ArrowRight, Home, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import confetti from "canvas-confetti";
 import { Event, Profile, Registration } from "@/lib/types";
 import { Ticket } from "@/components/ui/Ticket";
 import { formatDisplayDate } from "@/lib/dates";
@@ -19,6 +21,25 @@ export function ConfirmationView({
   user,
   registration,
 }: ConfirmationViewProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    // Burst canvas confetti on page load unless user prefers reduced motion
+    if (!shouldReduceMotion) {
+      try {
+        confetti({
+          particleCount: 90,
+          spread: 75,
+          origin: { y: 0.55 },
+          colors: ["#6C3CF0", "#4F46E5", "#10B981", "#F59E0B", "#F43F5E"],
+          disableForReducedMotion: true,
+        });
+      } catch (e) {
+        console.warn("Confetti animation failed", e);
+      }
+    }
+  }, [shouldReduceMotion]);
+
   const handleAddToCalendar = () => {
     generateIcsFile({
       title: event.title,
@@ -32,9 +53,44 @@ export function ConfirmationView({
   return (
     <div className="w-full min-h-[calc(100vh-64px)] bg-[#F8F7FC] py-12 px-6 flex flex-col items-center justify-center">
       <div className="max-w-xl w-full mx-auto text-center space-y-6">
-        {/* Success Icon */}
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 shadow-sm mx-auto">
-          <Check className="w-8 h-8 stroke-[3]" />
+        {/* Animated Checkmark Drawing itself via SVG stroke-dashoffset */}
+        <div className="inline-flex items-center justify-center w-18 h-18 mx-auto">
+          <svg
+            viewBox="0 0 52 52"
+            className="w-16 h-16 text-emerald-500 overflow-visible"
+            aria-label="Success checkmark"
+          >
+            <motion.circle
+              cx="26"
+              cy="26"
+              r="24"
+              fill="#DDF7EC"
+              stroke="#10B981"
+              strokeWidth="2.5"
+              initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.45, ease: "easeOut" }
+              }
+            />
+            <motion.path
+              fill="none"
+              stroke="#10B981"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M14 27l8 8 16-16"
+              initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.45, delay: 0.2, ease: "easeOut" }
+              }
+            />
+          </svg>
         </div>
 
         <div>
@@ -50,8 +106,17 @@ export function ConfirmationView({
           </p>
         </div>
 
-        {/* Notched Ticket */}
-        <div className="pt-2 pb-2">
+        {/* Notched Ticket with smooth slide up */}
+        <motion.div
+          className="pt-2 pb-2"
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 35 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: 0.5, delay: 0.15, ease: "easeOut" }
+          }
+        >
           <Ticket
             title={event.title}
             category={event.category}
@@ -62,10 +127,15 @@ export function ConfirmationView({
             registrationId={registration.id}
             imageUrl={event.image_url}
           />
-        </div>
+        </motion.div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 max-w-md mx-auto w-full">
+        <motion.div
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 max-w-md mx-auto w-full"
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.35, duration: 0.4 }}
+        >
           <button
             onClick={handleAddToCalendar}
             className="w-full sm:w-auto flex-1 h-12 px-6 rounded-full bg-white text-ink font-semibold text-[14px] shadow-card hover:bg-[#F6F1FF] hover:text-primary transition-all flex items-center justify-center gap-2 border border-[#E9E4F5]"
@@ -81,7 +151,7 @@ export function ConfirmationView({
             <span>View my events</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </div>
+        </motion.div>
 
         <div className="pt-2">
           <Link

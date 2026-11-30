@@ -2,10 +2,18 @@
 
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
-import { Search, Sparkles, Calendar, Layers } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Search, Sparkles, Calendar } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Event, EventCategory } from "@/lib/types";
 import { EventCard } from "@/components/EventCard";
 import { Button } from "@/components/ui/Button";
+
+// Load HeroGlobe with ssr: false as required
+const HeroGlobe = dynamic(() => import("@/components/HeroGlobe"), {
+  ssr: false,
+  loading: () => null,
+});
 
 interface HomeEventsExplorerProps {
   initialEvents: Event[];
@@ -22,6 +30,7 @@ const CATEGORIES: { label: string; value: EventCategory | "all"; color?: string 
 export function HomeEventsExplorer({ initialEvents }: HomeEventsExplorerProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<EventCategory | "all">("all");
+  const shouldReduceMotion = useReducedMotion();
 
   const filteredEvents = useMemo(() => {
     return initialEvents.filter((event) => {
@@ -41,10 +50,20 @@ export function HomeEventsExplorer({ initialEvents }: HomeEventsExplorerProps) {
 
   return (
     <div className="w-full flex flex-col">
-      {/* Light Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 px-6 max-w-[1200px] mx-auto w-full">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-          <div className="max-w-2xl flex-1 z-10">
+      {/* Light Hero Section with Subtle 3D Globe Background */}
+      <section className="relative overflow-hidden pt-12 pb-20 px-6 max-w-full bg-[#F8F7FC]">
+        {/* Very light violet-to-pink radial wash (< 0.12 opacity) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_70%_20%,rgba(108,60,240,0.08),rgba(244,63,94,0.04),transparent)]"
+        />
+
+        {/* 3D Globe Layer (z-0, pointer-events-none, offset to right) */}
+        <HeroGlobe />
+
+        <div className="relative max-w-[1200px] mx-auto w-full z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+          {/* Headline & Search Area */}
+          <div className="max-w-2xl flex-1">
             {/* Pill badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-card text-ink-secondary text-[12px] font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -115,7 +134,7 @@ export function HomeEventsExplorer({ initialEvents }: HomeEventsExplorerProps) {
           </div>
 
           {/* 3 floating tilted photos */}
-          <div className="hidden lg:block relative w-[420px] h-[360px] shrink-0 z-10">
+          <div className="hidden lg:block relative w-[420px] h-[360px] shrink-0">
             <div className="absolute top-2 left-4 w-60 h-40 rounded-2xl overflow-hidden shadow-[0_14px_36px_rgba(20,17,43,0.14)] ring-4 ring-white -rotate-3 transition-transform duration-300 hover:rotate-0 hover:z-30">
               <Image
                 src="/fallbacks/hackathon.jpg"
@@ -148,6 +167,12 @@ export function HomeEventsExplorer({ initialEvents }: HomeEventsExplorerProps) {
             </div>
           </div>
         </div>
+
+        {/* 80px subtle bottom fade into page background */}
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#F8F7FC] to-transparent pointer-events-none"
+        />
       </section>
 
       {/* Upcoming Events Grid Section */}
@@ -169,7 +194,7 @@ export function HomeEventsExplorer({ initialEvents }: HomeEventsExplorerProps) {
             </span>
           </div>
 
-          {/* Grid */}
+          {/* Grid with Framer Motion Staggered Fade-Up */}
           {filteredEvents.length === 0 ? (
             <div className="bg-white rounded-[24px] p-12 text-center shadow-card max-w-lg mx-auto">
               <div className="w-14 h-14 rounded-full bg-[#F0EBFF] text-primary flex items-center justify-center mx-auto mb-4">
@@ -194,11 +219,26 @@ export function HomeEventsExplorer({ initialEvents }: HomeEventsExplorerProps) {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredEvents.map((event) => (
-                <EventCard key={event.id} event={event} />
+            <motion.div
+              layout
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {filteredEvents.map((event, index) => (
+                <motion.div
+                  key={event.id}
+                  layout
+                  initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.4, delay: index * 0.06, ease: "easeOut" }
+                  }
+                >
+                  <EventCard event={event} />
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           )}
         </div>
       </section>
