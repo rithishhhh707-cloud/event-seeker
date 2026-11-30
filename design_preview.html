@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Interactive 3D Holographic Globe & Floating Tech Nodes
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || 450;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 1000);
+camera.position.set(0, 0, 18);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+scene.add(ambientLight);
+
+const dirLight = new THREE.DirectionalLight(0x00f0ff, 2.5);
+dirLight.position.set(10, 12, 10);
+scene.add(dirLight);
+
+const purpleLight = new THREE.PointLight(0xa855f7, 3.5, 40);
+purpleLight.position.set(-10, -8, 8);
+scene.add(purpleLight);
+
+// Holographic Central Sphere (Wireframe + Glowing Core)
+const coreGroup = new THREE.Group();
+scene.add(coreGroup);
+
+// Inner Core
+const coreGeo = new THREE.IcosahedronGeometry(4.8, 4);
+const coreMat = new THREE.MeshPhongMaterial({
+  color: 0x071329,
+  emissive: 0x021b36,
+  specular: 0x00f0ff,
+  shininess: 90,
+  wireframe: false,
+  transparent: true,
+  opacity: 0.88
+});
+const innerGlobe = new THREE.Mesh(coreGeo, coreMat);
+coreGroup.add(innerGlobe);
+
+// Wireframe Cage Grid
+const cageGeo = new THREE.IcosahedronGeometry(5.05, 3);
+const cageMat = new THREE.MeshBasicMaterial({
+  color: 0x00f0ff,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.35
+});
+const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+coreGroup.add(cageMesh);
+
+// Outer Holographic Rings (Equatorial & Latitude)
+const ringGeo1 = new THREE.TorusGeometry(6.6, 0.05, 16, 100);
+const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.65 });
+const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+ring1.rotation.x = Math.PI * 0.4;
+scene.add(ring1);
+
+const ringGeo2 = new THREE.TorusGeometry(7.4, 0.04, 16, 100);
+const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.45 });
+const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+ring2.rotation.x = Math.PI * -0.3;
+ring2.rotation.y = Math.PI * 0.2;
+scene.add(ring2);
+
+// Orbiting Floating Tech & Hackathon Items
+const floatingObjects = [];
+
+// 1. Coding Cube (Octahedron)
+const octGeo = new THREE.OctahedronGeometry(0.9, 0);
+const octMat = new THREE.MeshPhongMaterial({ color: 0x00f0ff, emissive: 0x004455, wireframe: false, shininess: 80 });
+const codeNode = new THREE.Mesh(octGeo, octMat);
+scene.add(codeNode);
+floatingObjects.push({ mesh: codeNode, radius: 7.2, speed: 0.015, angle: 0, yOffset: 1.2, rotSpeed: 0.02 });
+
+// 2. Innovation Crystal (Icosahedron small)
+const icoGeo = new THREE.IcosahedronGeometry(0.8, 0);
+const icoMat = new THREE.MeshPhongMaterial({ color: 0xa855f7, emissive: 0x3b0764, shininess: 100 });
+const crystalNode = new THREE.Mesh(icoGeo, icoMat);
+scene.add(crystalNode);
+floatingObjects.push({ mesh: crystalNode, radius: 6.8, speed: -0.012, angle: 2.1, yOffset: -1.6, rotSpeed: 0.015 });
+
+// 3. Creative Torus Token
+const torusSmallGeo = new THREE.TorusGeometry(0.65, 0.22, 16, 32);
+const torusSmallMat = new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x022c22, shininess: 90 });
+const tokenNode = new THREE.Mesh(torusSmallGeo, torusSmallMat);
+scene.add(tokenNode);
+floatingObjects.push({ mesh: tokenNode, radius: 7.8, speed: 0.018, angle: 4.2, yOffset: 0.4, rotSpeed: 0.025 });
+
+// 4. Tech Block (Dodecahedron/Box)
+const boxGeo = new THREE.BoxGeometry(0.85, 0.85, 0.85);
+const boxMat = new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.2, metalness: 0.3 });
+const hackNode = new THREE.Mesh(boxGeo, boxMat);
+scene.add(hackNode);
+floatingObjects.push({ mesh: hackNode, radius: 6.2, speed: -0.02, angle: 1.1, yOffset: 2.3, rotSpeed: 0.018 });
+
+// Swarm of Luminous Particles
+const particlesCount = 260;
+const particlePositions = new Float32Array(particlesCount * 3);
+for (let i = 0; i < particlesCount; i++) {
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(Math.random() * 2 - 1);
+  const r = 5.2 + Math.random() * 4.8;
+  particlePositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+  particlePositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+  particlePositions[i * 3 + 2] = r * Math.cos(phi);
+}
+const particleGeo = new THREE.BufferGeometry();
+particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+const particleMat = new THREE.PointsMaterial({
+  color: 0x00f0ff,
+  size: 0.16,
+  transparent: true,
+  opacity: 0.75,
+  blending: THREE.AdditiveBlending
+});
+const particleSystem = new THREE.Points(particleGeo, particleMat);
+scene.add(particleSystem);
+
+// Mouse response interaction
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+
+const onMouseMove = (event) => {
+  const rect = container.getBoundingClientRect();
+  const x = event.clientX - rect.left - rect.width / 2;
+  const y = event.clientY - rect.top - rect.height / 2;
+  targetX = (x / rect.width) * 2;
+  targetY = (y / rect.height) * 2;
+};
+window.addEventListener('mousemove', onMouseMove);
+
+// Animation Loop
+let clock = new THREE.Clock();
+let reqId;
+
+const animate = () => {
+  reqId = requestAnimationFrame(animate);
+  const elapsedTime = clock.getElapsedTime();
+
+  // Smooth mouse interpolation
+  mouseX += (targetX - mouseX) * 0.05;
+  mouseY += (targetY - mouseY) * 0.05;
+
+  coreGroup.rotation.y = elapsedTime * 0.15 + mouseX * 0.4;
+  coreGroup.rotation.x = Math.sin(elapsedTime * 0.1) * 0.15 - mouseY * 0.4;
+
+  ring1.rotation.z = elapsedTime * 0.12;
+  ring2.rotation.z = -elapsedTime * 0.09;
+  particleSystem.rotation.y = elapsedTime * 0.06;
+
+  // Orbiting elements
+  floatingObjects.forEach((obj) => {
+    obj.angle += obj.speed;
+    obj.mesh.position.x = Math.cos(obj.angle) * obj.radius;
+    obj.mesh.position.z = Math.sin(obj.angle) * obj.radius;
+    obj.mesh.position.y = obj.yOffset + Math.sin(elapsedTime * 1.5 + obj.angle) * 0.4;
+    obj.mesh.rotation.x += obj.rotSpeed;
+    obj.mesh.rotation.y += obj.rotSpeed * 1.2;
+  });
+
+  renderer.render(scene, camera);
+};
+
+animate();
+
+// Resize Handler
+const handleResize = () => {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || 450;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+};
+window.addEventListener('resize', handleResize);
+
+// Clean up
+const cleanup = () => {
+  cancelAnimationFrame(reqId);
+  window.removeEventListener('mousemove', onMouseMove);
+  window.removeEventListener('resize', handleResize);
+  renderer.dispose();
+};
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+</body>
+</html>
