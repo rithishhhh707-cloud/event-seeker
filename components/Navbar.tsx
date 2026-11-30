@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/navigation";
 import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Sparkles, User, LogOut, Shield } from "lucide-react";
+import { Sparkles, User, LogOut, Shield, Menu, X, Calendar, Ticket } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Profile } from "@/lib/types";
 
@@ -13,6 +12,7 @@ export function Navbar() {
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -57,10 +57,16 @@ export function Navbar() {
     };
   }, []);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
   const handleLogout = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
     setProfile(null);
+    setMobileMenuOpen(false);
     router.push("/");
     router.refresh();
   };
@@ -88,6 +94,7 @@ export function Navbar() {
             </span>
           </NextLink>
 
+          {/* Desktop Nav */}
           <nav className="hidden sm:flex items-center gap-1 bg-[#F6F1FF] p-1 rounded-full">
             <NextLink
               href="/"
@@ -119,7 +126,7 @@ export function Navbar() {
                 }`}
               >
                 <Shield className="w-3.5 h-3.5" />
-                Admin
+                <span>Admin</span>
               </NextLink>
             )}
           </nav>
@@ -154,7 +161,7 @@ export function Navbar() {
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-2">
               <NextLink
                 href="/login"
                 className="h-[40px] px-5 rounded-full text-[14px] font-medium text-ink hover:bg-[#F6F1FF] flex items-center justify-center transition-colors"
@@ -169,8 +176,84 @@ export function Navbar() {
               </NextLink>
             </div>
           )}
+
+          {/* Mobile Menu Hamburger Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="sm:hidden w-10 h-10 rounded-full flex items-center justify-center text-ink hover:bg-[#F6F1FF] transition-colors"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Drawer Navigation */}
+      {mobileMenuOpen && (
+        <div className="sm:hidden bg-white/98 backdrop-blur-xl border-b border-[#ECE8F7] px-6 py-4 shadow-lg animate-in slide-in-from-top-2 duration-200">
+          <nav className="flex flex-col gap-2">
+            <NextLink
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`px-4 py-2.5 rounded-2xl text-[14px] font-semibold flex items-center gap-2.5 transition-colors ${
+                isActive("/")
+                  ? "bg-primary text-white"
+                  : "text-ink hover:bg-[#F6F1FF]"
+              }`}
+            >
+              <Calendar className="w-4 h-4" />
+              <span>Events</span>
+            </NextLink>
+
+            <NextLink
+              href="/my-events"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`px-4 py-2.5 rounded-2xl text-[14px] font-semibold flex items-center gap-2.5 transition-colors ${
+                isActive("/my-events")
+                  ? "bg-primary text-white"
+                  : "text-ink hover:bg-[#F6F1FF]"
+              }`}
+            >
+              <Ticket className="w-4 h-4" />
+              <span>My Events</span>
+            </NextLink>
+
+            {profile?.role === "admin" && (
+              <NextLink
+                href="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-4 py-2.5 rounded-2xl text-[14px] font-semibold flex items-center gap-2.5 transition-colors ${
+                  isActive("/admin")
+                    ? "bg-primary text-white"
+                    : "text-ink hover:bg-[#F6F1FF]"
+                }`}
+              >
+                <Shield className="w-4 h-4" />
+                <span>Admin Operations</span>
+              </NextLink>
+            )}
+
+            {!profile && (
+              <div className="pt-2 border-t border-[#ECE8F7] flex flex-col gap-2 mt-1">
+                <NextLink
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full h-11 rounded-full text-center flex items-center justify-center text-[14px] font-semibold text-ink hover:bg-[#F6F1FF]"
+                >
+                  Log in
+                </NextLink>
+                <NextLink
+                  href="/signup"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full h-11 rounded-full text-center flex items-center justify-center text-[14px] font-semibold bg-gradient-to-r from-primary to-secondary text-white shadow-pill"
+                >
+                  Sign up
+                </NextLink>
+              </div>
+            )}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
