@@ -24,6 +24,8 @@ export interface EventItem {
   image_url: string | null;
 }
 
+export type Event = EventItem;
+
 export interface Registration {
   id: string;
   event_id: string;

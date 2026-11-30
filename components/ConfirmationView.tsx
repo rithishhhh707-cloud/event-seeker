@@ -67,8 +67,8 @@ export function ConfirmationView({
               fill="#DDF7EC"
               stroke="#10B981"
               strokeWidth="2.5"
-              initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-              animate={{ pathLength: 1 }}
+              initial={{ pathLength: shouldReduceMotion ? 1 : 0 } as any}
+              animate={{ pathLength: 1 } as any}
               transition={
                 shouldReduceMotion
                   ? { duration: 0 }
@@ -82,8 +82,8 @@ export function ConfirmationView({
               strokeLinecap="round"
               strokeLinejoin="round"
               d="M14 27l8 8 16-16"
-              initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-              animate={{ pathLength: 1 }}
+              initial={{ pathLength: shouldReduceMotion ? 1 : 0 } as any}
+              animate={{ pathLength: 1 } as any}
               transition={
                 shouldReduceMotion
                   ? { duration: 0 }
