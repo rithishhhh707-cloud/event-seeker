@@ -1,0 +1,16 @@
+# Pulse Design Map: Stitch Screen to Route / Component Mapping
+
+| Stitch Screen Name | Stitch Resource ID | Route / Component | Description |
+|---|---|---|---|
+| Pulse — Home | `2f86164e2c0c48418078e8d900f789f2` | `/` (`app/page.tsx`, `components/Hero.tsx`, `components/EventGrid.tsx`, `components/EventCard.tsx`) | Light hero with 3D globe background, category filter chips, search bar, 3 floating tilted photos, responsive card grid with seat capacity progress bar |
+| Pulse Mobile — Home | `dca81d82bf5e410fb32a70baede28a9c` | `/` (Mobile responsive layout) | Mobile viewport adaptation of home hero and event cards |
+| Event Detail - Pulse Hack 2025 | `ccf919bf8e4d446ab88b6099a4bd4ce6` | `/events/[id]` (`app/events/[id]/page.tsx`, `components/EventDetailCard.tsx`) | Large rounded hero photo with title overlay, icon rows (date, time, venue, description), sticky right registration card with seats progress |
+| Pulse Mobile — Event Detail | `d4680764505c40f7958be44d4bc33356` | `/events/[id]` (Mobile responsive layout) | Mobile event detail with sticky bottom registration bar |
+| Pulse Mobile — Confirmation | `8748832fdad542e48207223044cec009` | `/events/[id]/confirmation` (`app/events/[id]/confirmation/page.tsx`, `components/TicketConfirmation.tsx`) | Notched ticket card with photo strip, event name, date, time, venue, attendee name, registration ID chip, "Add to calendar" (.ics) and "View my events" buttons |
+| Pulse — My Events | `31a08480afb040a49d3b508190820d51` | `/my-events` (`app/my-events/page.tsx`, `components/MyEventsTabs.tsx`) | Upcoming / Past tabs, ticket rows with 72px thumbnail, date, venue, registration ID chip, empty state with "Browse events" CTA |
+| Pulse — Login / Signup | `5bf2a9f02ed745d88de122768997f099` | `/login`, `/signup` (`app/login/page.tsx`, `app/signup/page.tsx`, `components/AuthForm.tsx`) | Centered modal-style card with smooth toggle between Login and Signup, full name field on signup, clean validation |
+| Pulse Admin — Dashboard | `86b672dd84ef4c4c9d357ea05c743ca0` | `/admin` (`app/admin/page.tsx`, `components/admin/AdminDashboard.tsx`, `components/admin/AdminEventsTable.tsx`) | Sidebar navigation, stat tiles (events, registrations, fill rate), event table with 48px thumbnails, inline +/- seat capacity stepper, Edit and Delete actions, "Add event" button |
+| Pulse Admin — Registrations | `fc32480874024efa937c5d30feca5381` | `/admin/events/[id]/registrations` (`app/admin/events/[id]/registrations/page.tsx`) | Event summary header, searchable attendee table, CSV export, Remove registration action (frees seat) |
+| Pulse Admin — Event Form | `86a6a1722b03440b80e4024a3784b140` | `/admin/events/new`, `/admin/events/[id]/edit` (`components/admin/EventForm.tsx`) | Form fields with zod validation, image upload with preview / replace / remove, live event card preview pane |
+| Pulse Admin — Feedback & Modals | `5a478f249da44a3ca5e07371de106b66` | `components/ui/Modal.tsx`, `components/ui/Toast.tsx` | Delete confirmation modal with blurred backdrop, toast notifications with auto-dismiss progress bar |
+| Category Assets (Hackathon, Workshop, Symposium, Cultural) | `ff228e7f1b6c...`, `5cbcb7786788...`, `891e36cb00b7...`, `a6f7d72720a3...` | `public/fallbacks/*.jpg` | High-quality fallback photographs for Hackathon, Workshop, Symposium, and Cultural categories |
