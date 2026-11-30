@@ -4,6 +4,17 @@
 INSERT INTO public.events (title, description, category, event_date, start_time, venue, total_seats, available_seats, image_url)
 VALUES
   (
+    'WindowCode',
+    'Campus programming sprint and software building challenge for developers.',
+    'Hackathon',
+    '2026-12-28',
+    '10:00 AM EST',
+    'Main Hall',
+    50,
+    50,
+    NULL
+  ),
+  (
     'DevSprint 2026',
     'The flagship 24-hour campus hackathon for builders, designers, and innovators across disciplines.',
     'Hackathon',
