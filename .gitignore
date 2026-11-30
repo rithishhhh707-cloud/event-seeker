@@ -8,9 +8,6 @@
 /test-results
 /playwright-report
 screenshots/
-*.png
-*.jpg
-*.jpeg
 
 # next.js
 /.next/
