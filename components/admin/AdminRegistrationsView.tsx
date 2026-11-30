@@ -108,11 +108,18 @@ export function AdminRegistrationsView({
       return;
     }
 
+    // Restore available seat in events table
+    const newAvailable = Math.min(currentEvent.total_seats, currentEvent.available_seats + 1);
+    await supabase
+      .from("events")
+      .update({ available_seats: newAvailable })
+      .eq("id", currentEvent.id);
+
     // Update local state
     setRegistrations((prev) => prev.filter((r) => r.id !== regId));
     setCurrentEvent((prev) => ({
       ...prev,
-      available_seats: Math.min(prev.total_seats, prev.available_seats + 1),
+      available_seats: newAvailable,
     }));
 
     toast({

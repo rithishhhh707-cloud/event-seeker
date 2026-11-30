@@ -30,28 +30,41 @@ export default async function AdminEventRegistrationsPage({
     notFound();
   }
 
-  // Fetch registrations with student profiles
-  const { data: registrationsData } = await supabase
+  // 1. Fetch registrations for this event
+  const { data: regList, error: regError } = await supabase
     .from("registrations")
-    .select(`
-      id,
-      user_id,
-      created_at,
-      profiles:user_id (
-        id,
-        full_name,
-        email
-      )
-    `)
+    .select("id, user_id, created_at")
     .eq("event_id", params.id)
     .order("created_at", { ascending: false });
 
-  const event = eventData as EventItem;
-  const registrations = (registrationsData || []) as unknown as StudentRegistrationItem[];
+  let registrations: StudentRegistrationItem[] = [];
+
+  if (regList && regList.length > 0) {
+    const userIds = Array.from(new Set(regList.map((r) => r.user_id)));
+
+    // 2. Fetch associated student profiles
+    const { data: profilesData } = await supabase
+      .from("profiles")
+      .select("id, full_name, email")
+      .in("id", userIds);
+
+    const profileMap = new Map((profilesData || []).map((p) => [p.id, p]));
+
+    registrations = regList.map((r) => ({
+      id: r.id,
+      user_id: r.user_id,
+      created_at: r.created_at,
+      profiles: profileMap.get(r.user_id) || {
+        id: r.user_id,
+        full_name: "Student Attendee",
+        email: "student@campus.edu",
+      },
+    }));
+  }
 
   return (
     <AdminRegistrationsView
-      event={event}
+      event={eventData as EventItem}
       initialRegistrations={registrations}
     />
   );

@@ -163,16 +163,15 @@ export function EventForm({ initialData, isEdit = false }: EventFormProps) {
       setFormError("Venue is required.");
       return;
     }
-    if (isNaN(totalSeats) || totalSeats < 1) {
-      setFormError("Total seats must be at least 1.");
-      return;
-    }
-
     // Seat constraint when editing
     if (isEdit && totalSeats < registeredCount) {
       setFormError(
         `Total seats cannot be less than registered count (${registeredCount}).`
       );
+      return;
+    }
+    if (isNaN(totalSeats) || totalSeats < 1) {
+      setFormError("Total seats must be at least 1.");
       return;
     }
 
@@ -279,7 +278,7 @@ export function EventForm({ initialData, isEdit = false }: EventFormProps) {
       {/* 2-Column Split: Form (Left) & Live Preview (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Form (7 cols) */}
-        <form onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col gap-6">
           <div className="bg-white rounded-card p-6 md:p-8 shadow-card flex flex-col gap-6">
             {/* Title */}
             <div className="space-y-1.5">

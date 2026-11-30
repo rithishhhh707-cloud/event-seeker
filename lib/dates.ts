@@ -22,30 +22,51 @@ const MONTHS = [
   "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"
 ];
 
-export function formatDayBadge(dateStr: string): { day: string; month: string } {
-  if (!dateStr) return { day: "--", month: "---" };
+export function getDayOfMonth(dateStr: string): string {
+  if (!dateStr) return "--";
   const parts = dateStr.split("-");
   if (parts.length === 3) {
     const day = parts[2].replace(/^0+/, "");
-    const monthIndex = parseInt(parts[1], 10) - 1;
-    const month = MONTHS[monthIndex] || "---";
-    return { day: day || "01", month };
+    return day || "01";
   }
   const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return { day: "--", month: "---" };
+  return isNaN(d.getTime()) ? "--" : d.getDate().toString();
+}
+
+export function getMonthAbbr(dateStr: string): string {
+  if (!dateStr) return "---";
+  const parts = dateStr.split("-");
+  if (parts.length === 3) {
+    const monthIndex = parseInt(parts[1], 10) - 1;
+    return MONTHS[monthIndex] || "---";
+  }
+  const d = new Date(dateStr);
+  return isNaN(d.getTime()) ? "---" : MONTHS[d.getMonth()] || "---";
+}
+
+export function formatDayBadge(dateStr: string): { day: string; month: string } {
   return {
-    day: d.getDate().toString(),
-    month: MONTHS[d.getMonth()] || "---",
+    day: getDayOfMonth(dateStr),
+    month: getMonthAbbr(dateStr),
   };
 }
 
-export function formatEventDateDisplay(dateStr: string, timeStr?: string): string {
+export function formatDisplayDate(dateStr: string): string {
   if (!dateStr) return "";
-  const [year, month, day] = dateStr.split("-").map((v) => parseInt(v, 10));
-  if (!year || !month || !day) return dateStr;
-  const d = new Date(year, month - 1, day);
-  const weekday = d.toLocaleDateString("en-US", { weekday: "short" });
-  const monthName = d.toLocaleDateString("en-US", { month: "short" });
-  const base = `${weekday}, ${monthName} ${day}`;
+  const parts = dateStr.split("-");
+  if (parts.length === 3) {
+    const [year, month, day] = parts.map((v) => parseInt(v, 10));
+    if (year && month && day) {
+      const d = new Date(year, month - 1, day);
+      const weekday = d.toLocaleDateString("en-US", { weekday: "short" });
+      const monthName = d.toLocaleDateString("en-US", { month: "short" });
+      return `${weekday}, ${monthName} ${day}`;
+    }
+  }
+  return dateStr;
+}
+
+export function formatEventDateDisplay(dateStr: string, timeStr?: string): string {
+  const base = formatDisplayDate(dateStr);
   return timeStr ? `${base} • ${timeStr}` : base;
 }
