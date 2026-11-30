@@ -8,7 +8,7 @@ import { Event } from "@/lib/types";
 // Mock next/image
 vi.mock("next/image", () => ({
   __esModule: true,
-  default: (props: any) => <img {...props} />,
+  default: ({ fill, priority, ...props }: any) => <img {...props} />,
 }));
 
 // Mock next/link
